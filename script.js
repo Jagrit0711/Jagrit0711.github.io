@@ -62,6 +62,29 @@
     sections.forEach(function (s) { spy.observe(s); });
   }
 
+  /* ── Top tabs: highlight whichever section is currently in view ── */
+  var topTabs = document.querySelectorAll(".topbar__tabs a");
+  var tabTargets = Array.prototype.map.call(topTabs, function (a) {
+    return document.querySelector(a.getAttribute("href"));
+  }).filter(Boolean);
+  var tabTicking = false;
+  function syncTopTab() {
+    var current = tabTargets.length ? tabTargets[0].id : null;
+    tabTargets.forEach(function (el) {
+      if (el.getBoundingClientRect().top <= 140) current = el.id;
+    });
+    topTabs.forEach(function (a) {
+      var on = a.getAttribute("href") === "#" + current;
+      a.classList.toggle("is-active", on);
+      if (on) a.scrollIntoView({ block: "nearest", inline: "center" });
+    });
+    tabTicking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!tabTicking) { tabTicking = true; requestAnimationFrame(syncTopTab); }
+  }, { passive: true });
+  syncTopTab();
+
   /* ── Project filters ── */
   var filters = document.querySelectorAll(".filter");
   var cards = document.querySelectorAll(".card[data-cat]");
