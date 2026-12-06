@@ -1,5 +1,7 @@
 # jagrit.info — Jagrit Sachdev's portfolio
 
+**Live:** https://jagrit0711.github.io (repo: `Jagrit0711/jagrit0711.github.io`, deployed via `.github/workflows/pages.yml` on every push to `main`)
+
 Dark code-editor portfolio (sidebar + line numbers + index rail, inspired by the
 Jaxon Cruz reference) fused with a working terminal (inspired by designbyCC):
 type `/help`, `/projects`, `/secret`… even `/sudo` if you're feeling brave.
