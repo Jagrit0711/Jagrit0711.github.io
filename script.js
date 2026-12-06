@@ -16,11 +16,27 @@
 
   /* ── Editor line numbers (decorative, like the reference) ── */
   var gutter = document.getElementById("gutter");
-  if (gutter) {
+  function fillGutter() {
+    if (!gutter) return;
+    if (!gutter.firstElementChild) gutter.innerHTML = "<span>1</span>";
+    var rowH = gutter.firstElementChild.offsetHeight || 21;
+    var need = Math.ceil((document.documentElement.scrollHeight + window.innerHeight) / rowH) + 60;
+    if (gutter.childElementCount > 10) {
+      var top0 = gutter.children[0].offsetTop;
+      var stride = (gutter.lastElementChild.offsetTop - top0) / (gutter.childElementCount - 1);
+      if (stride > 4) need = Math.ceil((document.documentElement.scrollHeight + window.innerHeight - top0) / stride) + 60;
+    }
+    if (gutter.childElementCount >= need) return;
     var html = "";
-    for (var i = 1; i <= 420; i++) html += "<span>" + i + "</span>";
-    gutter.innerHTML = html;
+    for (var i = gutter.childElementCount + 1; i <= need; i++) html += "<span>" + i + "</span>";
+    gutter.insertAdjacentHTML("beforeend", html);
   }
+  fillGutter();
+  window.addEventListener("load", fillGutter);
+  setTimeout(fillGutter, 2500);
+  var gutterResizeT;
+  window.addEventListener("resize", function () { clearTimeout(gutterResizeT); gutterResizeT = setTimeout(fillGutter, 200); });
+  window.addEventListener("scroll", fillGutter, { passive: true });
 
   /* ── CV button: use the real PDF if he drops one at assets/cv.pdf ── */
   if (/^https?:$/.test(location.protocol)) {
@@ -327,7 +343,7 @@
     },
     "/about": function () {
       print("Founder & CEO of <b>Zuup</b> (teen-led tech non-profit, 11K+ users) and <b>Zylon Labs</b> (since 2021).\n" +
-        "Runs FAR AWAY, India's international youth hackathon. Builds tools that keep Zuup running.\n" +
+        "Ran FAR AWAY, India's international youth hackathon. Builds tools that keep Zuup running.\n" +
         "Evaluator, Smart India Hackathon 2026. Intel Student Ambassador. Macropad enjoyer.\n" +
         '<span class="tk-dim">Try <a href="#about">about.sh ↑</a> or /projects</span>');
     },
@@ -337,7 +353,7 @@
         '• <b>Validate</b> - CSV → PDF certs with QR verification\n' +
         '• <b>ZuupOS</b> - AI-native OS. the AI *is* the kernel personality\n' +
         '• <b>Zuuppad</b> - 9×9 macropad, QMK, OLED, rotary encoder\n' +
-        '• <b>AI Skill Gap Identifier</b> - published IJRASET ’25\n' +
+        '• <b>AI Skill Gap Identifier</b> - published IJRASET 2025. <a href="https://doi.org/10.22214/ijraset.2025.73265" target="_blank" rel="noopener">read the paper ↗</a>\n' +
         '• <b>Padhle Monitor</b> - an AI mom that yells when you open YouTube\n' +
         '<span class="tk-dim"><a href="#work">see all of it ↑</a> · <a href="https://github.com/Jagrit0711?tab=repositories" target="_blank" rel="noopener">59 repos on GitHub ↗</a></span>');
     },

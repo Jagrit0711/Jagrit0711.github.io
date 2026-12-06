@@ -1,0 +1,38 @@
+# Jagrit Sachdev
+
+> Founder of Zuup (teen-led tech non-profit, 11K+ users, chapters in India and Giza, Egypt) and Zylon Labs (Delhi, India). Builds edge infrastructure, applied AI, and hardware. Organized FAR AWAY, India's international youth hackathon. Quote: "shipping fast > shipping perfect".
+
+## Key links
+- Website: https://jagrit0711.github.io/
+- GitHub: https://github.com/Jagrit0711 (59 public repos, TypeScript/Python/C)
+- LinkedIn: https://www.linkedin.com/in/jagritsachdev/ (3k followers)
+- Instagram: https://www.instagram.com/byjagrit/
+- Email: jagrit@zuup.dev
+- Book a call: https://cal.com/jagritsachdev
+- Zuup: https://zuup.dev
+
+## What he does
+- Runs Zuup day to day: free training in coding, design, and video editing for underprivileged youth, then freelance placements until graduates earn independently ("capability over charity").
+- Organized FAR AWAY 2026 (https://faraway.zuup.dev), India's international youth hackathon: 11,000+ registrations from 10+ countries, winning teams flew to Japan.
+- Builds the tools that run Zuup: Zuup Auth (OAuth gateway on Cloudflare Workers), Validate (bulk certificates with QR verification), ZuupCode (browser IDE).
+- Hardware: Zuuppad 9x9 macropad (QMK, CircuitPython, OLED), HatchOS (Raspberry Pi), currently learning PCB design.
+- Evaluator at Smart India Hackathon 2026. Intel Student Ambassador 2025-26. SME Business of the Year Award Winner 2025 (Great Companies).
+
+## Projects
+- Zuup Auth Gateway: https://github.com/Jagrit0711/zuup-auth-worker (TypeScript, Cloudflare Workers, Hono, Supabase; OAuth 2.1 at auth.zuup.dev)
+- Validate: https://github.com/Jagrit0711/validate (Next.js certificates platform)
+- ZuupOS: https://github.com/Jagrit0711/zuupos (AI-native operating system concept, Rust)
+- Zuup Code: https://github.com/Jagrit0711/zuup-code (browser-based multi-language code runner)
+- Aadhaar React Scanner: https://github.com/Jagrit0711/aadharreader (npm: aadhaar-react-scanner)
+- Zuuppad: https://github.com/Jagrit0711/zuuppad (9x9 programmable macropad, QMK firmware)
+- AI Skill Gap Identifier: https://github.com/Jagrit0711/AI-Based-Skill-Gap-Identification-for-Freelancing-Readiness-in-Marginalized-Group
+
+## Research
+- AI Skill Gap Identifier, published in IJRASET, July 2025. DOI: https://doi.org/10.22214/ijraset.2025.73265
+
+## Education
+- B.Tech Computer Science and Engineering, UPES (expected 2030)
+- B.S. Management and Technology, IIT Jodhpur (expected 2030)
+
+## Skills
+TypeScript, Python, JavaScript, C/C++, Rust (exploring), React, Next.js, Node.js, Hono, Supabase, Cloudflare Workers, TensorFlow, OpenCV, Raspberry Pi, NodeMCU, QMK, CircuitPython, PCB design. English (native), Hindi (native), German (elementary). Based in Delhi, India (UTC+5:30).
