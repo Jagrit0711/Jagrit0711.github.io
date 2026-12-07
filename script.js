@@ -26,10 +26,18 @@
       var stride = (gutter.lastElementChild.offsetTop - top0) / (gutter.childElementCount - 1);
       if (stride > 4) need = Math.ceil((document.documentElement.scrollHeight + window.innerHeight - top0) / stride) + 60;
     }
-    if (gutter.childElementCount >= need) return;
-    var html = "";
-    for (var i = gutter.childElementCount + 1; i <= need; i++) html += "<span>" + i + "</span>";
-    gutter.insertAdjacentHTML("beforeend", html);
+    need = Math.max(need, 1600);
+    if (gutter.childElementCount < need) {
+      var html = "";
+      for (var i = gutter.childElementCount + 1; i <= need; i++) html += "<span>" + i + "</span>";
+      gutter.insertAdjacentHTML("beforeend", html);
+    }
+    var eofLn = document.getElementById("eofLn");
+    if (eofLn) {
+      var realLines = gutter.childElementCount;
+      if (stride > 4) realLines = Math.max(1, Math.ceil((document.documentElement.scrollHeight - top0) / stride));
+      eofLn.textContent = realLines;
+    }
   }
   fillGutter();
   window.addEventListener("load", fillGutter);
@@ -486,4 +494,33 @@
       window.location.href = "mailto:jagrit@zuup.dev?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     });
   }
+
+  /* ── EOF bar: slides in near the bottom so visitors know the page ends here ── */
+  var eofBar = document.getElementById("eofBar");
+  var eofClose = document.getElementById("eofClose");
+  var eofDismissed = false;
+  var eofTicking = false;
+  function syncEofBar() {
+    if (!eofBar) return;
+    var remaining = document.documentElement.scrollHeight - window.scrollY - window.innerHeight;
+    if (remaining > 600) eofDismissed = false;
+    var show = remaining < 320 && !eofDismissed;
+    eofBar.classList.toggle("is-visible", show);
+    eofBar.setAttribute("aria-hidden", show ? "false" : "true");
+    eofTicking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!eofTicking) { eofTicking = true; requestAnimationFrame(syncEofBar); }
+  }, { passive: true });
+  if (eofClose) eofClose.addEventListener("click", function () { eofDismissed = true; syncEofBar(); });
+  if (eofBar) {
+    var eofTouchY = null;
+    eofBar.addEventListener("touchstart", function (e) { eofTouchY = e.touches[0].clientY; }, { passive: true });
+    eofBar.addEventListener("touchend", function (e) {
+      if (eofTouchY === null) return;
+      if (e.changedTouches[0].clientY - eofTouchY > 40) { eofDismissed = true; syncEofBar(); }
+      eofTouchY = null;
+    }, { passive: true });
+  }
+  syncEofBar();
 })();
